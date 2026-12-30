@@ -1,11 +1,16 @@
-// Orders live in this browser for now. Step 2 swaps this file for Firestore.
-const KEY = 'sl-orders';
-export const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
-const write = list => { localStorage.setItem(KEY, JSON.stringify(list)); dispatchEvent(new Event('orders')); };
-export const addOrder = (table, items) => write([...read(), { id: Date.now(), table, status: 0, items }]);
-export const advance = id => write(read().flatMap(o => o.id !== id ? [o] : o.status < 2 ? [{ ...o, status: o.status + 1 }] : []));
+async function send(url, method, body) {
+  try {
+    const r = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) });
+    if (!r.ok) throw new Error();
+    dispatchEvent(new Event('orders'));
+  } catch { alert('That did not go through. Please tell our staff.'); }
+}
+export const addOrder = (table, items) => send('/api/orders', 'POST', { table, items });
+export const advance = id => send(`/api/orders/${id}`, 'PATCH');
 export function subscribe(cb) {
-  const run = () => cb(read());
-  addEventListener('orders', run); addEventListener('storage', run); run();
-  return () => { removeEventListener('orders', run); removeEventListener('storage', run); };
+  const run = () => fetch('/api/orders').then(r => r.ok ? r.json() : Promise.reject()).then(cb).catch(() => {});
+  const timer = setInterval(run, 3000);
+  addEventListener('orders', run);
+  run();
+  return () => { clearInterval(timer); removeEventListener('orders', run); };
 }
