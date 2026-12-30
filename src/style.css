@@ -1,0 +1,53 @@
+
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--m:#89251a;--c:#f8f7d9;--bg:var(--c);--ink:#2c1807;--accent:var(--m)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#241310;--ink:#f8f7d9;--accent:#f0a294}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#241310;--ink:#f8f7d9;--accent:#f0a294}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Bricolage Grotesque',sans-serif;padding-bottom:5rem}
+header{background:var(--m);color:var(--c);text-align:center;padding:1.5rem 1rem;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;animation:splash .8s 4.3s ease-in-out both}
+@keyframes splash{from{min-height:100vh;min-height:100dvh}to{min-height:0}}
+main{animation:in .6s 4.6s backwards}
+#bar:not(.bump){animation:in .4s 4.9s backwards}
+h1,h2{font-family:'Libre Caslon Text',serif;font-weight:400}
+h1{font-size:2.6rem;line-height:1.05;margin:0}
+h1 span{display:inline-block;animation:in .4s both;animation-delay:calc(var(--i)*.14s)}
+.d{stroke-dasharray:1 1;animation:draw 1.2s ease-in-out both}
+h2{font-style:italic;color:var(--accent);margin:1rem 0 .5rem}
+header svg{width:100%;max-width:22rem;height:70px;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round}
+.steam{animation:draw .8s 3s both,steam 2s 3.8s infinite}
+main{max-width:34rem;margin:auto;padding:0 1rem}
+button{font:inherit;border:1.5px solid var(--accent);background:none;color:var(--accent);border-radius:99px;padding:.35rem 1rem;cursor:pointer;transition:transform .15s}
+button:active{transform:scale(.9)}
+button[aria-pressed=true],.go{background:var(--m);border-color:var(--m);color:var(--c)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);display:flex;gap:.4rem;overflow-x:auto;padding:.7rem 0;z-index:2}
+nav button{white-space:nowrap}
+.item{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:.65rem 0;border-bottom:1px dashed var(--accent);animation:in .45s both}
+dialog{width:min(30rem,94vw);border:0;border-radius:20px;background:var(--bg);color:var(--ink)}
+dialog[open]{animation:up .35s}
+#bar{position:fixed;left:1rem;right:1rem;bottom:0;margin-bottom:calc(.8rem + env(safe-area-inset-bottom,0px));padding:.8rem;z-index:3}
+.bump{animation:bump .4s}
+.dot{position:fixed;width:18px;height:18px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:9}
+.track{height:8px;border:1px solid var(--accent);border-radius:9px;margin:.5rem 0;overflow:hidden}
+.track i{display:block;height:100%;background:var(--accent);animation:fill .8s both}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.75rem 0}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+@keyframes up{from{transform:translateY(100%)}}
+@keyframes draw{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}}
+@keyframes steam{50%{transform:translateY(-6px);opacity:.3}}
+@keyframes bump{50%{transform:scale(1.06)}}
+@keyframes fill{from{width:0}}
+.card{display:block;width:100%;margin:.8rem 0;padding:2.2rem;border-radius:20px;font:italic 2rem 'Libre Caslon Text',serif}
+.cupw{position:relative;width:110px;margin:auto;padding-top:34px}
+.glass{height:120px;border:3px solid var(--accent);border-top:0;border-radius:4px 4px 30px 30px;display:flex;flex-direction:column-reverse;overflow:hidden}
+.glass b{display:block;animation:pour .4s both}
+.ice{position:absolute;top:58px;width:20px;height:20px;border-radius:5px;background:#dff4ffaa;border:1px solid #9cc;animation:drop .6s 1.2s both}
+.puff{position:absolute;top:4px;width:5px;height:26px;border-radius:5px;background:var(--accent);opacity:.4;animation:steam 2s infinite}
+@keyframes pour{from{height:0}}
+@keyframes drop{from{transform:translateY(-60px);opacity:0}}
+.shot{margin:0;text-align:center;font-size:.8rem;animation:in .5s both}
+.shot img{max-width:100%;max-height:38vh;border-radius:14px}
+.more{margin:.75rem 0;border:1.5px solid var(--accent);border-radius:14px;padding:0 .8rem}
+.more summary{cursor:pointer;padding:.7rem 0;color:var(--accent);font-weight:700}
+@keyframes fade{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.item,dialog,.steam,.track i,.bump{animation:none!important}button{transition:none}h1 span{animation-name:fade!important}}
+.box{border:1.5px solid var(--accent);border-radius:14px;padding:.8rem;margin:.75rem 0}
