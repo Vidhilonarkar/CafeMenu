@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { M, drinks, food } from './menu';
 import header from './header';
 import Sheet from './Sheet';
@@ -24,6 +24,8 @@ function Customer({ orders }) {
   const [sheet, setSheet] = useState(null);
   const [cart, setCart] = useState([]);
   const [showCart, setShowCart] = useState(false);
+  const cartRef = useRef(null);
+  useEffect(() => { if (showCart) cartRef.current.scrollIntoView(); }, [showCart]);
   const cats = Object.keys(M).filter(c => food.includes(c) === (group === 'Food'));
   const choose = g => { setGroup(g); setCat(g === 'Food' ? 'Sandwiches' : 'Hot espresso'); };
   const add = (name, price) => { setCart([...cart, { name, price }]); setSheet(null); };
@@ -44,7 +46,7 @@ function Customer({ orders }) {
           <span>{it.name}, ₹{it.price}</span>
           <button onClick={() => drinks.includes(cat) || cat === 'Bruschetta' ? setSheet(it) : add(it.name, it.price)}>Add</button>
         </div>)}</>}
-      {showCart && <div className="box"><h2>Your order</h2>
+      {showCart && <div className="box" ref={cartRef}><h2>Your order</h2>
         {cart.map((c, i) => <div key={i} className="item"><span>{c.name}, ₹{c.price}</span>
           <button onClick={() => setCart(cart.filter((_, j) => j !== i))}>Remove</button></div>)}
         {cart.length ? <button className="go" onClick={() => { addOrder(table, cart.map(c => c.name)); setCart([]); setShowCart(false); scrollTo(0, 0); }}>Place order</button> : <p>Your order is empty.</p>}
